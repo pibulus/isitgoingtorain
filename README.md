@@ -29,8 +29,7 @@ Live: https://isitgoingtorain.app
 
 ## Deploy
 
-Production is served from the Raspberry Pi static checkout at
-`/home/pibulus/apps/isitgoingtorain`.
+Production is served from **CHONK** (`pibulus.local`, `isitgoingtorain.service` on `:9007` behind Cloudflare Tunnel) at `https://isitgoingtorain.app`.
 
 ```bash
 ssh pibulus@pibulus.local
@@ -38,10 +37,6 @@ cd /home/pibulus/apps/isitgoingtorain
 git pull --ff-only origin main
 sudo systemctl restart isitgoingtorain.service
 ```
-
-Cloudflare Tunnel routes `isitgoingtorain.app` and `www.isitgoingtorain.app` to
-`localhost:9007` on the Pi. The app can still be hosted by any static host, but
-the live production path is the Pi service.
 
 ## Local Development
 
