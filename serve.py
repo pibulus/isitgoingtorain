@@ -67,6 +67,32 @@ class PerimeterStaticHandler(SimpleHTTPRequestHandler):
         )
         super().end_headers()
 
+    def send_error(self, code, message=None, explain=None):
+        """Serve themed 404.html for human browser misses instead of bare Python error HTML."""
+        if code in (404, 500):
+            err_path = os.path.join(ROOT, "404.html")
+            if os.path.isfile(err_path):
+                with open(err_path, "rb") as f:
+                    body = f.read()
+                if code == 500:
+                    body = body.replace(
+                        b"404 \xc2\xb7 window weather club",
+                        b"500 \xc2\xb7 window weather club",
+                    ).replace(
+                        b"Clear skies, nothing here.",
+                        b"Sky check hit a cloudbank.",
+                    )
+                self.send_response(code)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Robots-Tag", "noindex, nofollow")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(body)
+                return
+        super().send_error(code, message, explain)
+
     def list_directory(self, path):
         self.send_error(404, "Not Found")
         return None

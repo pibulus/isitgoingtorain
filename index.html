@@ -100,8 +100,8 @@
     <style>
         :root {
             --ink: #111322;
-            --ink-soft: rgba(17, 19, 34, 0.74);
-            --ink-muted: rgba(17, 19, 34, 0.56);
+            --ink-soft: rgba(17, 19, 34, 0.78);
+            --ink-muted: rgba(17, 19, 34, 0.72);
             --card-bg: rgba(255, 250, 245, 0.95);
             --card-border: rgba(17, 19, 34, 0.08);
             --panel-bg: rgba(255, 255, 255, 0.58);
@@ -757,11 +757,12 @@
             justify-content: center;
             gap: 0.6rem;
             padding: 1rem 2rem;
-            color: #ffffff;
+            color: var(--ink);
             font-size: 1rem;
             font-weight: 700;
             letter-spacing: 0;
             text-transform: none;
+            background-color: #f7b172;
             background-image: var(--cta-gradient);
             background-size: 180% 180%;
             box-shadow: var(--button-shadow);
@@ -1727,10 +1728,30 @@
                 transform: translateX(-50%) !important;
             }
         }
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0.75rem;
+            z-index: 100;
+            background: var(--ink);
+            color: #fffaf5;
+            padding: 0.6rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .skip-link:focus {
+            left: 0.75rem;
+            outline: 3px solid #5b3fd4;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body class="idle">
-    <main class="container">
+    <a class="skip-link" href="#main-content">Skip to forecast</a>
+    <main id="main-content" class="container">
         <div id="content">
             <section class="card hero-card">
                 <div class="hero-layout">
