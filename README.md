@@ -6,6 +6,8 @@ One question. One answer. Zero bullshit.
 
 Live: https://isitgoingtorain.app
 
+![Is it going to rain? one-tap umbrella check](screenshots/hero.png)
+
 ## Features
 
 - 🎯 **Single purpose** - Answers one question perfectly
