@@ -105,7 +105,8 @@ class PerimeterStaticHandler(SimpleHTTPRequestHandler):
                 body = b"Forbidden\n"
                 self.send_response(403)
                 self.send_header("Content-Type", "text/plain; charset=utf-8")
-                self.send_header("Cache-Control", "public, max-age=3600")
+                self.send_header("Cache-Control", "private, no-store")
+                self.send_header("Vary", "User-Agent")
                 self.send_header("X-Robots-Tag", "noindex, nofollow")
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
